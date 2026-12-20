@@ -68,7 +68,7 @@ python scripts/extract_meta_info_stage2.py \
 
 ### 2. Fine-tune the character
 
-Update character paths in `configs/train/csf.yaml`, then run:
+In [csf.yaml](configs/train/csf.yaml), replace `data/target_character_stage2.json` with the generated metadata path and `data/target_character/images/0000/0001.png` with your reference image. Set `exp_name` for the character, then run:
 
 ```bash
 accelerate launch --config_file accelerate_config.yaml \
@@ -79,6 +79,8 @@ Checkpoints are written to
 `outputs/csf/target_character/modules/net-{step}.pth`.
 
 ### 3. Animate from speech
+
+The example assumes `exp_name: target_character` and `max_train_steps: 100`. Adjust `--net_dir` to point to a saved checkpoint from your run.
 
 ```bash
 python scripts/inference.py \
