@@ -88,8 +88,11 @@ python scripts/inference.py \
   --output outputs/inference/result.mp4
 ```
 
-The AnyTalk defaults use pose `0`, expression `1`, and lip `2`. Use
-`--pose_weight`, `--face_weight`, and `--lip_weight` to adjust them.
+| Motion control | Inference flag | Default |
+| --- | --- | ---: |
+| Head pose | `--pose_weight` | 0.0 |
+| Facial expression | `--face_weight` | 1.0 |
+| Lip motion | `--lip_weight` | 2.0 |
 
 ## Notes
 
