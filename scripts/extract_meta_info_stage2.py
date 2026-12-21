@@ -125,6 +125,9 @@ def extract_meta_info(video_path: str) -> dict:
         print(f"Vocal embedding base all not found: {vocal_emb_base_all}")
         assert_flag = False
 
+    if not assert_flag:
+        return None
+
     video_frames = VideoReader(video_path, ctx=cpu(0))
     audio_emb = torch.load(vocal_emb_base_all)
     if abs(len(video_frames) - audio_emb.shape[0]) > 3:
