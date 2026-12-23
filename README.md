@@ -96,3 +96,8 @@ The AnyTalk defaults use pose `0`, expression `1`, and lip `2`. Use
 ## Notes
 
 This implementation is derived from Hallo and AnyMoLe.
+
+## Citation
+
+If you find this work useful, please cite:
+*AnyTalk: Speech Animation for Arbitrary Characters Leveraging a Video Generation Model*, IEEE Transactions on Visualization and Computer Graphics, 2026. https://doi.org/10.1109/TVCG.2026.3725254
