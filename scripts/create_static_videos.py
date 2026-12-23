@@ -7,6 +7,7 @@ preprocessed audio embedding with zeros during training.
 """
 
 import argparse
+import math
 import subprocess
 from pathlib import Path
 
@@ -54,6 +55,10 @@ def main() -> None:
     parser.add_argument("--overwrite", action="store_true",
                         help="replace existing MP4 files")
     args = parser.parse_args()
+    if not math.isfinite(args.duration) or args.duration <= 0:
+        parser.error("--duration must be a finite positive number")
+    if args.fps <= 0:
+        parser.error("--fps must be a positive integer")
 
     image_paths = sorted(
         path for path in args.input_dir.iterdir()
